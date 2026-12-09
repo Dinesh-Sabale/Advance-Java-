@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+
+<servlet>
+	<servlet-name>red</servlet-name>
+	<servlet-class>com.demo.AdminLogin</servlet-class>
+</servlet>
+
+<servlet-mapping>
+	<servlet-name>red</servlet-name>
+	<url-pattern>/adminlogin</url-pattern>
+</servlet-mapping>
+
+<servlet>
+     <servlet-name>yellow</servlet-name>
+     <servlet-class>com.demo.adminview</servlet-class>
+</servlet>
+
+    <servlet-mapping>
+        <servlet-name>yellow</servlet-name>
+        <url-pattern>/adminViewRequests</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>Green</servlet-name>
+        <servlet-class>com.demo.Approve</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Green</servlet-name>
+        <url-pattern>/doctorApprove</url-pattern>
+    </servlet-mapping>
+
+   <servlet>
+        <servlet-name>violet</servlet-name>
+        <servlet-class>com.demo.Reject</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>violet</servlet-name>
+        <url-pattern>/doctorReject</url-pattern>
+    </servlet-mapping>
+
+<servlet>
+	<servlet-name>Orange</servlet-name>
+	<servlet-class>com.demo.PtReg</servlet-class>
+</servlet>
+
+<servlet-mapping>
+	<servlet-name>Orange</servlet-name>
+	<url-pattern>/ptreg</url-pattern>
+</servlet-mapping>
+
+<servlet>
+	<servlet-name>purple</servlet-name>
+	<servlet-class>com.demo.PtLogin</servlet-class>
+</servlet>
+
+<servlet-mapping>
+	<servlet-name>purple</servlet-name>
+	<url-pattern>/ptlogin</url-pattern>
+</servlet-mapping>
+
+<servlet>
+	<servlet-name>black</servlet-name>
+	<servlet-class>com.demo.DocReg</servlet-class>
+</servlet>
+
+<servlet-mapping>
+	<servlet-name>black</servlet-name>
+	<url-pattern>/reg</url-pattern>
+</servlet-mapping>
+
+<servlet>
+	<servlet-name>white</servlet-name>
+	<servlet-class>com.demo.DocLogin</servlet-class>
+</servlet>
+
+<servlet-mapping>
+	<servlet-name>white</servlet-name>
+	<url-pattern>/login</url-pattern>
+</servlet-mapping>
+</web-app>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            width: 450px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263544;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .back-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Book Appointment</h2>
+
+        <form action="BookAppointMent" method="post">
+
+            <div class="input-group">
+                <label>Patient Name</label>
+                <input type="text" name="pName"
+                       placeholder="Enter patient name" required>
+            </div>
+
+            
+			<div class="input-group">
+
+			    <label>Select Doctor</label>
+			
+			    <select name="d_name" id="doctorId" required>
+			
+			        <option value="">Loading Doctors...</option>
+			
+			    </select>
+
+			</div>
+
+            <div class="input-group">
+                <label>Appointment Date</label>
+                <input type="date" name="appointmentDate" required>
+            </div>
+
+            <div class="input-group">
+                <label>Appointment Time</label>
+                <input type="time" name="appointmentTime" required>
+            </div>
+
+            <div class="input-group">
+                <label>Reason for Visit</label>
+                <textarea name="reason" rows="3"
+                          placeholder="Enter reason for appointment"
+                          required></textarea>
+            </div>
+
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+        <div class="back-link">
+            <a href="href='PtLogin.html'">Back to Dashboard</a>
+        </div>
+
+    </div>
+</body>
+<script>
+	
+fetch("BookAppointMent")
+.then(response => response.json())
+.then(doctors => {
+
+    let dropdown = document.getElementById("doctorId");
+
+    dropdown.innerHTML = "<option value=''>Select Doctor</option>";
+
+    doctors.forEach(doctor => {
+
+        let option = document.createElement("option");
+
+        option.value = doctor.name;
+        option.textContent = doctor.name;
+
+        dropdown.appendChild(option);
+    });
+
+})
+.catch(error => {
+    console.log(error);
+});
+	
+	</script>
+</html>

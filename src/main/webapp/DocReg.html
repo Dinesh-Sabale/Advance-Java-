@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+
+
+
+<head>
+    <title>Doctor Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Doctor Registration</h2>
+
+        <form method="post" action="reg" >
+            <label>Name:</label>
+            <input type="text" placeholder="Enter Name" name="a1" required>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter Email" name="a2" required>
+
+            <label>Qualification:</label>
+            <input type="text" placeholder="Enter Qualification" name="a3" required>
+
+            <label>Age:</label>
+            <input type="number" placeholder="Enter Age" name="a4" required>
+
+            <label>Password:</label>
+            <input type="password" placeholder="Enter Password" name="a5" required>
+
+            <label>Confirm Password:</label>
+            <input type="password" placeholder="Confirm Password" name="a6" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+    </div>
+
+
+
+</body>
+</html>
